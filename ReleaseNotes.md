@@ -2,10 +2,10 @@
 
 This page keeps the most up-to-date release notes.
 
-Table of Contents
-=================
+# Table of Contents
+
 * [IN DEVELOPMENT](ReleaseNotes.md#in-development)
-*[V5.5.5]55v555) Nov 26 2026
+* [V5.5.5](#v555) Nov 26 2026
 * [V5.5.4](#v554) Oct 28 2026
 * [V5.5.3](#v553) Jul 24 2026
 * [V5.5.2](#v552) Dec 26 2025
