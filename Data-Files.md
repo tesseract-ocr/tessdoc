@@ -1,3 +1,23 @@
+## Download language data
+
+For everyday OCR with Tesseract 4 or 5, use the LSTM models from
+[tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast). Common downloads:
+
+* [English (eng.traineddata)](https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/eng.traineddata)
+* [German (deu.traineddata)](https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/deu.traineddata)
+* [All language and script models](https://github.com/tesseract-ocr/tessdata_fast)
+
+Save the files in a directory named `tessdata`. Point Tesseract to that directory
+if it is separate from the language data installed with your package:
+
+```sh
+tesseract --list-langs --tessdata-dir ./tessdata
+tesseract image.png stdout --tessdata-dir ./tessdata -l eng --oem 1
+```
+
+Use the file's language code with `-l` (for example, `-l deu` for German).
+For other model sets and older releases, see the comparison below.
+
 ## Traineddata Files for Version 4.00 +
 
 We have three sets of official .traineddata files trained at Google, for `tesseract` versions 4.00 and above. These are made available in three separate repositories. 
@@ -9,7 +29,7 @@ We have three sets of official .traineddata files trained at Google, for `tesser
 When using the traineddata files from the **`tessdata_best`** and **`tessdata_fast`** repositories, only the new LSTM-based OCR engine (--oem 1) is supported. The legacy tesseract engine (--oem 0) is NOT supported with these files, so Tesseract's `oem modes` '0' and '2' won't work with them. 
 
 * [Special Data Files](#special-data-files)
-* [Latest Data Files - Sept. 2017](#latest-data-files-september-15-2017)
+* [Compare the three model sets](#updated-data-files-september-15-2017)
 * [Data Files for Version 4.00 - Nov. 2016](#data-files-for-version-400-november-29-2016)
 * [Format of traineddata files](#format-of-traineddata-files)
 
