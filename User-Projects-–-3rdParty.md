@@ -80,6 +80,7 @@
   1. [pdf2searchablepdf](https://github.com/ElectricRCAircraftGuy/PDF2SearchablePDF) - a tool which allows converting any non-searchable PDF, OR any entire directory of images, to a searchable PDF
   1. [Fizzdoc OCR PDF](https://fizzdoc.com/ocr-pdf/) ([source](https://github.com/kingrishabdugar/fizzdoc)) - Adds a searchable text layer to scanned PDFs in the browser with tesseract.js, so files are never uploaded. English only for now.
   1. [Nyxiontech PDF Tools](https://tools.nyxiontech.com/ocr-pdf) ([source](https://github.com/jurecki007/nyxiontech-tools)) - Adds a searchable text layer to scanned PDFs with tesseract.js in the browser, so files are never uploaded. Polish and English. Also available as a Windows app.
+  1. [ToolBuddy PDF Workstation](https://www.toolbuddy.io/pdf-workstation) - Adds an invisible OCR text layer over scanned pages in the browser with tesseract.js, so the PDF becomes searchable, selectable and copyable. English is built in; other languages load from a `.traineddata` file.
   
 ### B. Others:
 
