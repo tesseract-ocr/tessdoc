@@ -83,6 +83,7 @@
   
 ### B. Others:
 
+  1. [ReadAnyDoc](https://github.com/arpitpatel25/ReadAnyDoc) - Open-source (Apache 2.0) Python library, CLI and MCP server that turns PDFs and scans into Markdown, tables and JSON fields with page and word citations. Uses Tesseract (with RapidOCR as fallback) for word positions on scanned pages.
   1. [RedactPal](https://github.com/stefano2007517-star/redactpal) - Browser-based redaction tool built on tesseract.js: OCRs screenshots and scanned PDFs on-device, detects emails, card numbers and API keys, and covers them with solid boxes. MIT licensed; live at [redactpal.com](https://redactpal.com).
   1. [Tessract_path_finder](https://github.com/MrSpideyNihal/Tessract_path_finder) - A comprehensive, cross-platform Python utility that automatically discovers Tesseract OCR tessdata directories. 
   1. [Docling](https://ds4sd.github.io/docling/) - Docling parses documents and exports them to the desired format with ease and speed.
