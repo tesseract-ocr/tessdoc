@@ -40,6 +40,7 @@
   * [Free OCR](https://www.free-ocr.com/)
   * [i2OCR](https://www.i2ocr.com/)
   * [Indic-OCR OCR Service](https://indic-ocr.github.io/ocrservice/)  An online OCR service for Indian languages 
+  * [Arabic image to text](https://arabybot.com/tools/arabic-image-to-text?lang=en) ([source](https://github.com/arabybot/arabic-ocr)): Reads Arabic from screenshots and photos with tesseract.js in the browser, so pictures are never uploaded. The digits ٠-٩ go to a small reader of their own.
 
 ## 3. Mobile
 
@@ -80,6 +81,7 @@
   1. [pdf2searchablepdf](https://github.com/ElectricRCAircraftGuy/PDF2SearchablePDF) - a tool which allows converting any non-searchable PDF, OR any entire directory of images, to a searchable PDF
   1. [Fizzdoc OCR PDF](https://fizzdoc.com/ocr-pdf/) ([source](https://github.com/kingrishabdugar/fizzdoc)) - Adds a searchable text layer to scanned PDFs in the browser with tesseract.js, so files are never uploaded. English only for now.
   1. [Nyxiontech PDF Tools](https://tools.nyxiontech.com/ocr-pdf) ([source](https://github.com/jurecki007/nyxiontech-tools)) - Adds a searchable text layer to scanned PDFs with tesseract.js in the browser, so files are never uploaded. Polish and English. Also available as a Windows app.
+  1. [Searchable Arabic PDF](https://arabyhost.com/en/tools/searchable-arabic-pdf/) ([source](https://github.com/arabyhost/searchable-arabic-pdf)) - Adds a searchable text layer to scanned Arabic PDFs, or to photos of pages, with tesseract.js in the browser, so files are never uploaded. Shows how clearly each page was read.
   
 ### B. Others:
 
