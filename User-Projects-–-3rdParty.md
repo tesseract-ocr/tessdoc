@@ -37,7 +37,7 @@
 ## 2. Online OCR services
 
   * [OCR.net](https://ocr.net): Powered by PDF OCR X in back-end.  Converts PDFs and Images to Text or searchable PDF.
-  * [Free OCR](https://www.free-ocr.com/)
+  * [Kitnuv Image to Text](https://kitnuv.com/en/image-to-text.html): runs tesseract.js in the browser, images are not uploaded. English and Spanish text ([Spanish page](https://kitnuv.com/ocr-imagen.html)).
   * [i2OCR](https://www.i2ocr.com/)
   * [Indic-OCR OCR Service](https://indic-ocr.github.io/ocrservice/)  An online OCR service for Indian languages 
   * [Arabic image to text](https://arabybot.com/tools/arabic-image-to-text?lang=en) ([source](https://github.com/arabybot/arabic-ocr)): Reads Arabic from screenshots and photos with tesseract.js in the browser, so pictures are never uploaded. The digits ٠-٩ go to a small reader of their own.
