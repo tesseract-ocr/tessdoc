@@ -41,6 +41,7 @@
   * [i2OCR](https://www.i2ocr.com/)
   * [Indic-OCR OCR Service](https://indic-ocr.github.io/ocrservice/)  An online OCR service for Indian languages 
   * [Arabic image to text](https://arabybot.com/tools/arabic-image-to-text?lang=en) ([source](https://github.com/arabybot/arabic-ocr)): Reads Arabic from screenshots and photos with tesseract.js in the browser, so pictures are never uploaded. The digits ٠-٩ go to a small reader of their own.
+* [Image & PDF to Text OCR](https://apify.com/droxox/image-pdf-to-text-ocr): Hosted Tesseract 5 API on Apify for images and PDFs in 20 languages; reads PDF text layers directly and uses OCR only for scans. Paid per page.
 
 ## 3. Mobile
 
@@ -148,3 +149,5 @@ specified to make the PDF file searchable.  The resulting file complies with the
   * [BlackLab](https://github.com/INL/BlackLab) is a corpus retrieval engine built on top of Apache Lucene. It allows fast, complex searches with accurate hit highlighting on large, tagged and annotated, bodies of text. It was developed at the Institute of Dutch Lexicology (INL) to provide a fast and feature-rich search interface on our historical and contemporary text corpora.
 
 For more information about IMPACT project see [discussion in tesseract forum](https://groups.google.com/forum/?hl=en#!topic/tesseract-ocr/A1Qq_vfKyRs).
+
+
