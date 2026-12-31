@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image to text with Tesseract</title>
+<style>
+  :root{color-scheme:light dark;--bg:#e9eef4;--sheet:#fff;--ink:#14233b;--soft:#52627a;--line:#c5d0de;--accent:#1f55c8;--on:#fff;--mark:#ffe36e}
+  @media (prefers-color-scheme:dark){:root{--bg:#0f1826;--sheet:#172337;--ink:#e8eef8;--soft:#a3b3ca;--line:#34476a;--accent:#8fb2ff;--on:#0f1826;--mark:#6b5b12}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+  main{max-width:44rem;margin:0 auto;padding:2.5rem 1rem}
+  h1{font:600 clamp(2rem,6vw,3rem)/1.1 Georgia,serif;margin:0 0 .5rem}
+  p{margin:.5rem 0;color:var(--soft)}
+  #drop{display:block;margin:1.5rem 0;padding:2.5rem 1rem;text-align:center;background:var(--sheet);border:2px dashed var(--line);border-radius:6px;cursor:pointer}
+  #drop.over,#drop:hover{border-color:var(--accent)}
+  #drop:focus-within{outline:3px solid var(--accent)}
+  #file{position:absolute;opacity:0;width:1px;height:1px}
+  .row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+  label[for=lang]{display:block;font-weight:600}
+  select,button{font:inherit;padding:.6rem 1rem;border-radius:6px;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
+  select{min-width:14rem}
+  button{cursor:pointer}
+  button.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+  button:disabled{opacity:.5;cursor:default}
+  article{margin-top:1.25rem;padding:1rem;background:var(--sheet);border:1px solid var(--line);border-radius:6px}
+  h2{font-size:1rem;margin:0;overflow-wrap:anywhere}
+  .low{background:var(--mark);color:var(--ink);padding:0 .3rem}
+  textarea{width:100%;min-height:10rem;margin:.75rem 0;padding:.75rem;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;resize:vertical}
+</style>
+</head>
+<body>
+<main>
+  <h1>Image to text</h1>
+  <p>Your images are read in this browser and are not uploaded.</p>
+
+  <label id="drop">
+    <input type="file" id="file" multiple accept="image/png,image/jpeg,image/webp,image/bmp">
+    <strong>Drop images here or click to choose</strong><br>
+    <span id="picked">JPG, PNG, WebP or BMP. Up to 5, 20 MiB each.</span>
+  </label>
+
+  <div class="row">
+    <div>
+      <label for="lang">Language of the text</label>
+      <select id="lang">
+        <option value="eng">English</option>
+        <option value="slk">Slovak</option>
+        <option value="ces">Czech</option>
+        <option value="deu">German</option>
+        <option value="hun">Hungarian</option>
+        <option value="pol">Polish</option>
+        <option value="spa">Spanish</option>
+        <option value="fra">French</option>
+        <option value="ita">Italian</option>
+        <option value="ukr">Ukrainian</option>
+        <option value="rus">Russian</option>
+        <option value="chi_sim">Chinese (simplified)</option>
+        <option value="jpn">Japanese</option>
+      </select>
+    </div>
+    <button class="main" id="go" disabled>Extract text</button>
+  </div>
+  <p>The first run of a language downloads its data from GitHub.</p>
+  <p id="status" role="status"></p>
+  <div id="results"></div>
+</main>
+
+<script src="lib/tesseract.min.js"></script>
+<script>
+const DATA = 'https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0';
+const $ = id => document.getElementById(id);
+let files = [], busy = false;
+
+function pick(list) {
+  if (busy) return;
+  const ok = [...list].filter(f => /^image\/(png|jpeg|webp|bmp)$/.test(f.type) && f.size <= 20 * 1024 * 1024);
+  files = ok.slice(0, 5);
+  const skipped = list.length - files.length;
+  $('picked').textContent = (files.map(f => f.name).join(', ') || 'No usable image.') +
+    (skipped ? ` (${skipped} skipped: wrong type, too large or over the limit of 5)` : '');
+  $('go').disabled = !files.length;
+}
+$('file').onchange = e => pick(e.target.files);
+addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('over'); });
+addEventListener('dragleave', () => $('drop').classList.remove('over'));
+addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('over'); pick(e.dataTransfer.files); });
+
+function el(tag, props = {}) { return Object.assign(document.createElement(tag), props); }
+
+function show(name, data) {
+  const card = el('article');
+  const text = el('textarea', { value: data.text, ariaLabel: 'Text from ' + name });
+  const note = el('p', { textContent: `Confidence ${Math.round(data.confidence)}%. Check the text before you use it.` });
+  if (data.confidence < 70) note.className = 'low';
+  const copy = el('button', { textContent: 'Copy' });
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(text.value); copy.textContent = 'Copied'; }
+    catch { text.select(); copy.textContent = 'Press Ctrl+C'; }
+  };
+  const save = el('button', { textContent: 'Download .txt' });
+  save.onclick = () => {
+    const url = URL.createObjectURL(new Blob([text.value], { type: 'text/plain' }));
+    el('a', { href: url, download: name.replace(/\.[^.]+$/, '') + '.txt' }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const row = el('div', { className: 'row' });
+  row.append(copy, save);
+  card.append(el('h2', { textContent: name }), note, text, row);
+  $('results').append(card);
+}
+
+$('go').onclick = async () => {
+  busy = true;
+  for (const id of ['go', 'lang', 'file']) $(id).disabled = true;
+  $('results').replaceChildren();
+  $('status').textContent = 'Loading the language data…';
+  let worker;
+  try {
+    worker = await Tesseract.createWorker($('lang').value, 1, {
+      workerPath: 'lib/worker.min.js',
+      corePath: 'lib/core',
+      langPath: DATA,
+      gzip: false,
+    });
+    for (const [i, f] of files.entries()) {
+      $('status').textContent = `Reading image ${i + 1} of ${files.length}…`;
+      show(f.name, (await worker.recognize(f)).data);
+    }
+    $('status').textContent = 'Done.';
+  } catch (err) {
+    $('status').textContent = 'Could not read the text. Check your connection and try again. ' + err;
+  } finally {
+    if (worker) await worker.terminate();
+    busy = false;
+    for (const id of ['go', 'lang', 'file']) $(id).disabled = false;
+  }
+};
+</script>
+</body>
+</html>
