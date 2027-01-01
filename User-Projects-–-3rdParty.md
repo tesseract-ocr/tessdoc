@@ -36,11 +36,12 @@
 
 ## 2. Online OCR services
 
-  * [OCR.net](https://ocr.net): Powered by PDF OCR X in back-end.  Converts PDFs and Images to Text or searchable PDF.
-  * [Free OCR](https://www.free-ocr.com/)
-  * [i2OCR](https://www.i2ocr.com/)
-  * [Indic-OCR OCR Service](https://indic-ocr.github.io/ocrservice/)  An online OCR service for Indian languages 
-  * [Arabic image to text](https://arabybot.com/tools/arabic-image-to-text?lang=en) ([source](https://github.com/arabybot/arabic-ocr)): Reads Arabic from screenshots and photos with tesseract.js in the browser, so pictures are never uploaded. The digits ٠-٩ go to a small reader of their own.
+This list is limited to open-source projects, so that Tesseract users and developers can read the code, learn from it and contribute. We may make an exception for well-established commercial software that uses Tesseract.
+
+  * [Tesseract in the browser](ocr/index.html) ([source code](https://github.com/tesseract-ocr/tessdoc/ocr)): A simple example of running Tesseract in a web page with tesseract.js. Images are processed in your browser and are not uploaded.
+  * [Indic-OCR service](https://indic-ocr.github.io/ocrservice/) ([source code](https://github.com/indic-ocr/ocrservice)): Online OCR for Indian languages.
+  * [Arabic image to text](https://arabybot.com/tools/arabic-image-to-text?lang=en) ([source code](https://github.com/arabybot/arabic-ocr)): Extracts Arabic text from screenshots and photos with tesseract.js. Pictures stay in your browser. A separate small recognizer reads the Arabic-Indic digits (٠–٩).
+
 
 ## 3. Mobile
 
