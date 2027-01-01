@@ -41,6 +41,7 @@
   * [i2OCR](https://www.i2ocr.com/)
   * [Indic-OCR OCR Service](https://indic-ocr.github.io/ocrservice/)  An online OCR service for Indian languages 
   * [Arabic image to text](https://arabybot.com/tools/arabic-image-to-text?lang=en) ([source](https://github.com/arabybot/arabic-ocr)): Reads Arabic from screenshots and photos with tesseract.js in the browser, so pictures are never uploaded. The digits ٠-٩ go to a small reader of their own.
+  * [Tembrica OCR Text Extractor](https://tembrica.com/en/ocr-text-extractor): Reads text in images and PDF files in the browser. About a hundred languages are read by tesseract.js, the main ones by another engine. Exports text, Word, hOCR, ALTO XML and searchable PDF. One file a day without a plan, more with a paid one.
 
 ## 3. Mobile
 
